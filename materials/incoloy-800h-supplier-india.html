@@ -517,6 +517,23 @@ main .card.tableGateCard th,main .card.tableGateCard td{overflow-wrap:anywhere;w
 <link rel="stylesheet" href="/assets/css/header-lock-v1.css">
 <script src="/assets/js/topbar-lock-v1.js" defer></script>
 <link rel="stylesheet" href="../assets/css/rubinox-sitewide-design-v1.css">
+<style>
+.materialRfqCta{margin-top:18px;border:1px solid rgba(19,42,99,.13);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 44px rgba(15,23,42,.08);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr)}
+.materialRfqMain{padding:24px;background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%)}
+.materialRfqLabel{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;color:#9a6a13;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.materialRfqLabel:before{content:"";width:26px;height:2px;background:linear-gradient(90deg,#d4af37,#f3d77a);border-radius:999px}
+.materialRfqCta h2{margin:0;color:var(--ink2,#132a63);font-size:clamp(24px,3vw,34px);line-height:1.14;letter-spacing:0}
+.materialRfqCta p{margin:12px 0 0;color:var(--muted,#64748b);line-height:1.72}
+.materialRfqChecklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
+.materialRfqChecklist span{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:#f8fafc;border:1px solid rgba(19,42,99,.08);color:var(--ink,#0b1220);font-size:13px;font-weight:800}
+.materialRfqChecklist span:before{content:"";width:8px;height:8px;border-radius:50%;background:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.16);flex:0 0 8px}
+.materialRfqActions{padding:22px;background:linear-gradient(135deg,#132a63 0%,#0b1220 100%);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.materialRfqActions .btn{width:100%;justify-content:center;min-height:44px}
+.materialRfqActions .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff}
+.materialRfqActions .btn.ghost:hover{background:rgba(255,255,255,.14);border-color:rgba(244,211,140,.6);color:#fff}
+.materialRfqContact{margin-top:6px;color:rgba(255,255,255,.76);font-size:13px;line-height:1.6;text-align:center}
+@media(max-width:820px){.materialRfqCta{grid-template-columns:1fr}.materialRfqMain{padding:22px}.materialRfqActions{padding:20px}.materialRfqChecklist{grid-template-columns:1fr}}
+</style>
 </head>
 <body class="sitewideDesignV1">
 <a class="skipLink" href="#main-content">Skip to main content</a>
@@ -725,12 +742,12 @@ main .card.tableGateCard th,main .card.tableGateCard td{overflow-wrap:anywhere;w
   </section>
 
   <section class="materialRfqCta" id="rfq" aria-labelledby="material-rfq-cta-title">
-    <div>
-      <span class="eyebrow">Request Incoloy 800H quotation</span>
+    <div class="materialRfqMain">
+      <span class="materialRfqLabel">Request Incoloy 800H quotation</span>
       <h2 id="material-rfq-cta-title">Send grade, form, size and documentation needs.</h2>
       <p>Rubinox will review the enquiry as a stockist, supplier, importer, exporter and project supplier, subject to grade, size, quantity, documentation and logistics requirements.</p>
     </div>
-    <div class="btnrow">
+    <div class="materialRfqActions">
       <a class="btn primary" href="https://wa.me/919363193755?text=Hello%20Rubinox%2C%20I%20need%20a%20quotation%20for%20Incoloy%20800H">WhatsApp RFQ</a>
       <a class="btn ghost" href="mailto:tarun@rubinoxmetal.com?subject=Incoloy%20800H%20RFQ">Email RFQ</a>
       <a class="btn ghost" href="/quotation.html">Request Quotation</a>
