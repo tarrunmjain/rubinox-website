@@ -89,7 +89,9 @@ website, schema, sitemap-adjacent references, CTAs, and documentation.
 - Keep copy clear, technical, practical, and quotation-focused.
 - Ask for material, grade/specification, size, quantity, and delivery location in RFQ sections.
 - Use `PAN India supply` and `export support` consistently.
-- Use `available on request`, `where applicable`, or `as per customer requirement` for certificates, testing, and inspection.
+- Say what Rubinox is and does: stockist, supplier, importer and exporter. Never write what Rubinox is not (for example "not a manufacturer", "does not claim", "no local presence"). Do not claim to be a manufacturer either; simply leave it out.
+- Write in first person where it fits ("we supply"), in short plain sentences, as a trader would speak. Avoid repeated hedges such as `where applicable` and `as per customer requirement`; use one only where it is truly needed.
+- Never put internal labels, batch codes or instructions to the writer (for example "safe wording", "SEO/GEO/AEO") in visible page text.
 
 ## Website Structure Rules
 
