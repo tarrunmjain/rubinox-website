@@ -300,13 +300,14 @@
       });
     });
 
-    form.addEventListener("submit", function(){
+    // Fired by quotation.html only after the enquiry log confirms the request was saved.
+    form.addEventListener("rubinox:rfq-sent", function(){
       sendEvent("quotation_form_email_submit", {
         link_type: "form",
         cta_location: "quotation_form",
-        destination_type: "email"
+        destination_type: "form"
       });
-    }, true);
+    });
 
     var whatsappButton = document.getElementById("rfq-whatsapp");
     if (whatsappButton) {

@@ -810,8 +810,8 @@ main .card table th,main .card table td{overflow-wrap:anywhere!important;word-br
                 <input id="rfq-contact" name="contact" type="tel" autocomplete="tel" required />
               </div>
               <div class="formField">
-                <label for="rfq-material">Required Material <span class="req" aria-hidden="true">*</span></label>
-                <input id="rfq-material" name="material" type="text" required />
+                <label for="rfq-material">Required Material</label>
+                <input id="rfq-material" name="material" type="text" />
               </div>
               <div class="formField">
                 <label for="rfq-grade">Grade / Specification</label>
@@ -839,28 +839,32 @@ main .card table th,main .card table td{overflow-wrap:anywhere!important;word-br
                 </select>
               </div>
               <div class="formField">
-                <label for="rfq-size">Size / Dimensions <span class="req" aria-hidden="true">*</span></label>
-                <input id="rfq-size" name="size" type="text" required />
+                <label for="rfq-size">Size / Dimensions</label>
+                <input id="rfq-size" name="size" type="text" />
               </div>
               <div class="formField">
-                <label for="rfq-quantity">Quantity <span class="req" aria-hidden="true">*</span></label>
-                <input id="rfq-quantity" name="quantity" type="text" required />
+                <label for="rfq-quantity">Quantity</label>
+                <input id="rfq-quantity" name="quantity" type="text" />
               </div>
               <div class="formField">
                 <label for="rfq-location">Delivery Location / Port</label>
                 <input id="rfq-location" name="deliveryLocation" type="text" autocomplete="address-level2" />
               </div>
               <div class="formField full">
-                <label for="rfq-notes">Message / Documentation Notes</label>
-                <textarea id="rfq-notes" name="notes"></textarea>
+                <label for="rfq-notes">Your Requirement or Size List</label>
+                <textarea id="rfq-notes" name="notes" placeholder="Paste your item list, or describe what you need. Add MTC, inspection or documentation notes here."></textarea>
+              </div>
+              <div class="formField full" hidden aria-hidden="true" style="display:none">
+                <label for="rfq-website">Leave this field empty</label>
+                <input id="rfq-website" name="website" type="text" tabindex="-1" autocomplete="off" />
               </div>
             </div>
             <div class="formActions">
-              <button class="btn btnGold" type="submit">Send RFQ by Email</button>
+              <button class="btn btnGold" type="submit" id="rfq-submit">Send Quotation Request</button>
               <button class="btn btnLine" type="button" id="rfq-whatsapp">Send RFQ by WhatsApp</button>
             </div>
             <p class="formStatus" id="rfq-form-status" role="status" aria-live="polite"></p>
-            <p class="formNote">This static form opens your own email or WhatsApp application. Rubinox does not store form data on this website. RFQs are reviewed during business hours; response time depends on grade, size, quantity, documentation and sourcing requirements.</p>
+            <p class="formNote">Only name and contact number are required. Your details are sent to Rubinox and kept in our enquiry log so we can reply; the WhatsApp button opens your own WhatsApp application instead. RFQs are reviewed during business hours; response time depends on grade, size, quantity, documentation and sourcing requirements.</p>
           </form>
           <div class="rfqHelpCard">
             <h3>Before You Send</h3>
@@ -1308,29 +1312,55 @@ main .card table th,main .card table td{overflow-wrap:anywhere!important;word-br
         form.reportValidity();
         return false;
       }
-      function rfqBody(){
-        return [
-          'Name: ' + fieldValue('rfq-name'),
-          'Company: ' + fieldValue('rfq-company'),
-          'Email: ' + fieldValue('rfq-email'),
-          'Contact: ' + fieldValue('rfq-contact'),
-          'Material: ' + fieldValue('rfq-material'),
-          'Grade: ' + fieldValue('rfq-grade'),
-          'Standard / Specification: ' + fieldValue('rfq-standard'),
-          'Product Form: ' + fieldValue('rfq-product-form'),
-          'Size: ' + fieldValue('rfq-size'),
-          'Quantity: ' + fieldValue('rfq-quantity'),
-          'Delivery Location / Port: ' + fieldValue('rfq-location'),
-          'Message / Documentation Notes: ' + fieldValue('rfq-notes')
-        ].join('\n');
+      var RFQ_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxqvQYpu-tqYgR1q-lFI8FiGMKAfjFG6MjQ31A-aiCio78FHko5k_m5NPxxAjjM6uxh/exec';
+      var submitButton = document.getElementById('rfq-submit');
+      var sending = false;
+      function setStatus(text){
+        if (status) status.textContent = text;
+      }
+      function rfqFailed(){
+        setStatus('We could not send your request just now. Please use the WhatsApp button, or email tarun@rubinoxmetal.com.');
       }
       form.addEventListener('submit', function(event){
         event.preventDefault();
+        if (sending) return;
         if (!validateForm()) return;
-        var subject = 'Quotation Request - Rubinox Metal and Alloys';
-        var mailto = 'mailto:tarun@rubinoxmetal.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(rfqBody());
-        if (status) status.textContent = 'Opening your email application with RFQ details pre-filled.';
-        window.location.href = mailto;
+        var requirement = fieldValue('rfq-notes');
+        var standard = fieldValue('rfq-standard');
+        if (standard) requirement = (requirement ? requirement + '\n' : '') + 'Standard / Specification: ' + standard;
+        var data = new URLSearchParams();
+        data.append('name', fieldValue('rfq-name'));
+        data.append('company', fieldValue('rfq-company'));
+        data.append('email', fieldValue('rfq-email'));
+        data.append('contact', fieldValue('rfq-contact'));
+        data.append('requirement', requirement);
+        data.append('material', fieldValue('rfq-material'));
+        data.append('grade', fieldValue('rfq-grade'));
+        data.append('productForm', fieldValue('rfq-product-form'));
+        data.append('size', fieldValue('rfq-size'));
+        data.append('quantity', fieldValue('rfq-quantity'));
+        data.append('deliveryLocation', fieldValue('rfq-location'));
+        data.append('page', window.location.pathname || '/');
+        data.append('website', fieldValue('rfq-website'));
+        sending = true;
+        if (submitButton) submitButton.disabled = true;
+        setStatus('Sending your request...');
+        fetch(RFQ_ENDPOINT, { method: 'POST', body: data })
+          .then(function(response){ return response.json(); })
+          .then(function(result){
+            if (result && result.ok) {
+              form.reset();
+              setStatus('Thank you. Your request has reached Rubinox and we will reply during business hours.');
+              form.dispatchEvent(new CustomEvent('rubinox:rfq-sent'));
+            } else {
+              rfqFailed();
+            }
+          })
+          .catch(rfqFailed)
+          .then(function(){
+            sending = false;
+            if (submitButton) submitButton.disabled = false;
+          });
       });
       if (whatsappButton) {
         whatsappButton.addEventListener('click', function(){
