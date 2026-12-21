@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta http-equiv="content-language" content="en-in" />
  <title>Stainless Steel Supplier in Mumbai, India | Rubinox</title>
- <meta name="description" content="Rubinox is a Mumbai stockist and supplier of stainless steel, nickel alloys, duplex, titanium and industrial metals across India and worldwide." />
+ <meta name="description" content="Rubinox is a stockist and supplier of stainless steel 304, 316 and 202, duplex and nickel alloys in Mumbai. Same-day dispatch. Price in 1 to 2 working hours." />
   <link rel="canonical" href="https://rubinoxmetal.com/" />
 <meta property="og:locale" content="en_IN" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Rubinox Metal and Alloys" />
 <meta property="og:title" content="Stainless Steel Supplier in Mumbai, India | Rubinox" />
-<meta property="og:description" content="Rubinox is a Mumbai stockist and supplier of stainless steel, nickel alloys, duplex, titanium and industrial metals across India and worldwide." />
+<meta property="og:description" content="Rubinox is a stockist and supplier of stainless steel 304, 316 and 202, duplex and nickel alloys in Mumbai. Same-day dispatch. Price in 1 to 2 working hours." />
 <meta property="og:url" content="https://rubinoxmetal.com/" />
 <meta property="og:image" content="https://rubinoxmetal.com/assets/rubinox-social-preview-2026.jpg" />
 <meta property="og:image:secure_url" content="https://rubinoxmetal.com/assets/rubinox-social-preview-2026.jpg" />
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@rubinoxmetal" />
 <meta name="twitter:title" content="Stainless Steel Supplier in Mumbai, India | Rubinox" />
-<meta name="twitter:description" content="Rubinox is a Mumbai stockist and supplier of stainless steel, nickel alloys, duplex, titanium and industrial metals across India and worldwide." />
+<meta name="twitter:description" content="Rubinox is a stockist and supplier of stainless steel 304, 316 and 202, duplex and nickel alloys in Mumbai. Same-day dispatch. Price in 1 to 2 working hours." />
 <meta name="twitter:image" content="https://rubinoxmetal.com/assets/rubinox-social-preview-2026.jpg" />
 <meta name="twitter:image:alt" content="Stainless Steel Supplier in Mumbai, India | Rubinox" />
 <meta name="geo.region" content="IN-MH" />
@@ -1390,6 +1390,7 @@ main .card table th,main .card table td{overflow-wrap:anywhere!important;word-br
 <link rel="stylesheet" href="/assets/css/header-lock-v1.css">
 <script src="/assets/js/topbar-lock-v1.js" defer></script>
 <link rel="stylesheet" href="assets/css/rubinox-sitewide-design-v1.css">
+<style>.heroMobileCta{display:none}@media (max-width:760px){.heroMobileCta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}.heroMobileCta .btn{width:100%;justify-content:center;text-align:center}}</style>
 </head>
 <body class="sitewideDesignV1">
 <a class="skipLink" href="#main-content">Skip to main content</a>
@@ -1467,20 +1468,6 @@ main .card table th,main .card table td{overflow-wrap:anywhere!important;word-br
     </div>
   </div>
 </header>
-  <section class="marketWatch" aria-label="Indicative metal market watch">
-    <div class="wrap">
-      <div class="marketLabel">
-        <strong>Market Watch</strong>
-        <span>RFQ planning context</span>
-      </div>
-      <div class="marketTape">
-        <div class="tradingview-widget-container" id="marketTicker">
-          <div class="tradingview-widget-container__widget"></div>
-        </div>
-      </div>
-      <p class="marketNote"><strong>Context only, not a quotation.</strong> Indicative signals only &mdash; not live prices, stock confirmation or a quote. Final quote depends on grade, form, size, quantity, documents, origin and logistics.</p>
-    </div>
-  </section>
   <main id="main-content">
 <section class="hero">
     <div class="wrap">
@@ -1490,6 +1477,7 @@ main .card table th,main .card table td{overflow-wrap:anywhere!important;word-br
           <p class="lead">
             Rubinox is a stockist and supplier of stainless steel in Mumbai. We supply grades 202, 304, 304L, 316, 316L, 310/310S and more, in pipes, tubes, sheets, plates, coils, rods, angles, channels, flats, flanges and butt weld fittings. We also supply duplex 2205, super duplex 2507, Inconel, Monel, Hastelloy and high speed steel. Most orders are dispatched the same day. Send us your size list and you will usually have a price in one to two working hours.
           </p>
+          <div class="heroMobileCta"><a class="btn primary" href="/quotation.html">Request a Quote</a><a class="btn primary" href="https://wa.me/919363193755" target="_blank" rel="noopener" onclick="return trackLead('whatsapp','hero_mobile_whatsapp')">WhatsApp Us</a></div>
           <div class="pillRow">
             <span class="pill">&#10003; You get what you ask for</span>
             <span class="pill">&#10003; Low margins, sharp prices</span>
@@ -2037,36 +2025,6 @@ in pipes, tubes, sheets, plates, coils, flanges and fittings for industrial appl
   <div class="footerBottom"><div class="wrap">&copy; Rubinox Metal and Alloys. All rights reserved.</div></div>
 </footer>
   <script>
-    function loadMarketTicker(){
-      const container = document.getElementById("marketTicker");
-      if (!container || container.dataset.loaded === "true") return;
-      container.dataset.loaded = "true";
-      const script = document.createElement("script");
-      script.src = "https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js";
-      script.async = true;
-      script.textContent = JSON.stringify({
-        symbols: [
-          {proName:"CAPITALCOM:COPPER",title:"Copper"},
-          {proName:"CAPITALCOM:ALUMINUM",title:"Aluminium"},
-          {proName:"CAPITALCOM:NICKEL",title:"Nickel"},
-          {proName:"AMEX:LEAD",title:"Lead"},
-          {proName:"FX_IDC:USDINR",title:"USD/INR"}
-        ],
-        showSymbolLogo: false,
-        isTransparent: true,
-        displayMode: "adaptive",
-        colorTheme: "dark",
-        locale: "en"
-      });
-      container.appendChild(script);
-    }
-    window.addEventListener("load", function(){
-      if ("requestIdleCallback" in window) {
-        requestIdleCallback(loadMarketTicker, {timeout: 2500});
-      } else {
-        setTimeout(loadMarketTicker, 1200);
-      }
-    }, {once:true});
     const footerYear = document.getElementById("y");
     if (footerYear) footerYear.textContent = new Date().getFullYear();
     const menuToggle = document.getElementById("menuToggle");
