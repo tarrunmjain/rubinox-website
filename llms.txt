@@ -28,7 +28,11 @@ Most stainless steel orders are dispatched the same day. Prices for regular stai
 
 ### Duplex, super duplex and nickel alloys
 
-Duplex 2205 (UNS S32205 / S31803), Super Duplex 2507 (UNS S32750), Inconel 625, Hastelloy C-276, Monel 400 and other nickel alloys, in pipes, plates, sheets, round bars, flanges and fittings. Prices are usually given in four to six working hours.
+Duplex 2205 (UNS S32205 / S31803), Super Duplex 2507 (UNS S32750), Zeron 100 (UNS S32760), Inconel 600, 601, 625 and 718, Hastelloy C-276, C-22, B-2, B-3, C-4 and X, Monel 400 and K-500, Incoloy 800, 800H and 825, Nickel 200 and 201, and Alloy 20, in pipes, plates, sheets, round bars, flanges and fittings. Prices are usually given in four to six working hours.
+
+### Titanium
+
+Titanium Grade 2 (commercially pure) and Grade 5 (Ti-6Al-4V) in rods and sheets.
 
 ### High speed steel and tool steel
 
@@ -68,6 +72,7 @@ Plates, sheets, pipes and round bars. Grades include ASTM A36, IS 2062 E250 and 
 - [Tool and die steel](https://rubinoxmetal.com/materials/tool-die-steel.html)
 - [Carbon steel](https://rubinoxmetal.com/materials/carbon-steel.html)
 - [Mild steel](https://rubinoxmetal.com/materials/mild-steel.html)
+- [Titanium](https://rubinoxmetal.com/materials/titanium.html)
 - [Aluminium](https://rubinoxmetal.com/materials/aluminium.html)
 - [Copper](https://rubinoxmetal.com/materials/copper.html)
 - [Brass](https://rubinoxmetal.com/materials/brass.html)
