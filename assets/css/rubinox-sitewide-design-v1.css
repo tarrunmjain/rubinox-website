@@ -1516,7 +1516,7 @@ html body.sitewideDesignV1 #main-content.page>.wrap>article{margin-top:var(--rub
 /* home and quotation pages: full-width sections with an inner .wrap */
 html body.sitewideDesignV1 #main-content:not(.page)>section>.wrap,
 html body.sitewideDesignV1 #main-content:not(.page)>div>.wrap{max-width:calc(var(--rubinox-page-max) + 40px)!important;margin-top:0!important;margin-bottom:0!important}
-html body.sitewideDesignV1 #main-content:not(.page)>.wrap{width:min(var(--rubinox-page-max),calc(100% - (var(--rubinox-page-gutter) * 2)))!important;max-width:var(--rubinox-page-max)!important;padding-left:0!important;padding-right:0!important;margin-left:auto!important;margin-right:auto!important}
+html body.sitewideDesignV1 #main-content:not(.page)>.wrap{width:min(var(--rubinox-page-max),calc(100% - (var(--rubinox-page-gutter) * 2)))!important;max-width:var(--rubinox-page-max)!important;padding:0!important;margin-left:auto!important;margin-right:auto!important}
 html body.sitewideDesignV1 #main-content:not(.page)>.wrap>.card,
 html body.sitewideDesignV1 #main-content:not(.page)>.wrap>section{margin-top:0!important}
 html body.sitewideDesignV1 #main-content:not(.page)>.wrap>.card + .card,
