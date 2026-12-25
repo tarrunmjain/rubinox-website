@@ -1517,8 +1517,11 @@ html body.sitewideDesignV1 #main-content.page>.wrap>article{margin-top:var(--rub
 html body.sitewideDesignV1 #main-content:not(.page)>section>.wrap,
 html body.sitewideDesignV1 #main-content:not(.page)>div>.wrap{max-width:calc(var(--rubinox-page-max) + 40px)!important;margin-top:0!important;margin-bottom:0!important}
 html body.sitewideDesignV1 #main-content:not(.page)>.wrap{width:min(var(--rubinox-page-max),calc(100% - (var(--rubinox-page-gutter) * 2)))!important;max-width:var(--rubinox-page-max)!important;padding-left:0!important;padding-right:0!important;margin-left:auto!important;margin-right:auto!important}
-html body.sitewideDesignV1 #main-content:not(.page)>.wrap>.card:first-child,
-html body.sitewideDesignV1 #main-content:not(.page)>.wrap>section:first-child{margin-top:0!important}
+html body.sitewideDesignV1 #main-content:not(.page)>.wrap>.card,
+html body.sitewideDesignV1 #main-content:not(.page)>.wrap>section{margin-top:0!important}
+html body.sitewideDesignV1 #main-content:not(.page)>.wrap>.card + .card,
+html body.sitewideDesignV1 #main-content:not(.page)>.wrap>section + section{margin-top:20px!important}
+html body.sitewideDesignV1 #main-content:not(.page) .section>.wrap>.homeSeoAccentCard{margin-top:0!important}
 html body.sitewideDesignV1 #main-content:not(.page) #seo-links p{margin-top:0!important;margin-bottom:0!important}
 html body.sitewideDesignV1 #main-content:not(.page)>.wrap>.card,
 html body.sitewideDesignV1 #main-content:not(.page)>.wrap>section{width:100%!important;max-width:var(--rubinox-page-max)!important}
