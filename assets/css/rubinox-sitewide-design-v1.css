@@ -1485,3 +1485,44 @@ body.sitewideDesignV1 main .rfqReviewNote::before {
   background: linear-gradient(90deg, var(--d9c-gold), var(--d9c-navy)) !important;
   pointer-events: none !important;
 }
+
+/* RUBINOX LAYOUT WIDTH AND GAP STANDARD V2 START
+   One page width, one side gutter and one section gap for every page.
+   To change them site-wide, edit the three numbers below. */
+:root{
+  --rubinox-page-max:1400px!important;
+  --rubinox-content-max:1400px!important;
+  --rubinox-page-gutter:clamp(14px,2vw,24px)!important;
+  --rubinox-section-gap:20px!important;
+  --rubinox-section-pad:10px!important;
+  --rubinox-section-pad-tight:10px!important;
+  --rubinox-section-pad-mobile:10px!important;
+}
+/* header and footer line up with the page */
+body.sitewideDesignV1 header .wrap,
+body.sitewideDesignV1 footer .wrap{max-width:calc(var(--rubinox-page-max) + 40px)!important}
+/* pages whose <main> is the container */
+html body.sitewideDesignV1 #main-content.page{width:min(var(--rubinox-page-max),calc(100% - (var(--rubinox-page-gutter) * 2)))!important;max-width:var(--rubinox-page-max)!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}
+html body.sitewideDesignV1 #main-content.page>.premiumHero,
+html body.sitewideDesignV1 #main-content.page>.wrap,
+html body.sitewideDesignV1 #main-content.page>.ctaBand{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+html body.sitewideDesignV1 #main-content.page>section,
+html body.sitewideDesignV1 #main-content.page>div,
+html body.sitewideDesignV1 #main-content.page>nav,
+html body.sitewideDesignV1 #main-content.page>article,
+html body.sitewideDesignV1 #main-content.page>.wrap>section,
+html body.sitewideDesignV1 #main-content.page>.wrap>div,
+html body.sitewideDesignV1 #main-content.page>.wrap>article{margin-top:var(--rubinox-section-gap)!important;margin-bottom:0!important}
+/* home and quotation pages: full-width sections with an inner .wrap */
+html body.sitewideDesignV1 #main-content:not(.page)>section>.wrap,
+html body.sitewideDesignV1 #main-content:not(.page)>div>.wrap,
+html body.sitewideDesignV1 #main-content:not(.page)>.wrap{max-width:calc(var(--rubinox-page-max) + 40px)!important}
+html body.sitewideDesignV1 #main-content:not(.page)>.wrap>.card,
+html body.sitewideDesignV1 #main-content:not(.page)>.wrap>section{width:100%!important;max-width:var(--rubinox-page-max)!important}
+html body.sitewideDesignV1 #main-content:not(.page) .section{padding-top:10px!important;padding-bottom:10px!important;margin-top:0!important;margin-bottom:0!important}
+html body.sitewideDesignV1 #main-content:not(.page)>.hero,
+html body.sitewideDesignV1 #main-content:not(.page)>.premiumHero{margin-bottom:10px!important}
+html body.sitewideDesignV1 #main-content:not(.page)>.wrap{margin-top:20px!important}
+html body.sitewideDesignV1 #main-content:not(.page)>.section + .wrap{margin-top:10px!important}
+html body.sitewideDesignV1 #main-content:not(.page) .ctaBand{margin-top:20px!important;margin-bottom:20px!important}
+/* RUBINOX LAYOUT WIDTH AND GAP STANDARD V2 END */
