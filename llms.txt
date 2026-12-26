@@ -41,7 +41,7 @@ Titanium Grade 2 (commercially pure) and Grade 5 (Ti-6Al-4V) in rods and sheets.
 
 ### Carbon steel and mild steel
 
-Plates, sheets, pipes and round bars. Grades include ASTM A36, IS 2062 E250 and E350, ASTM A516 Gr 70, ASTM A106 Gr B, ASTM A53 Gr B, API 5L Gr B, IS 1239, AISI 1018 and 1045.
+Plates, sheets, pipes and round bars. Grades include ASTM A36, IS 2062 E250 and E350, ASTM A516 Gr 70, ASTM A106 Gr B, ASTM A53 Gr B, API 5L Gr B, IS 1239, AISI 1018 and 1045. Alloy steel pipes ASTM A335 P11 and P22.
 
 ### Aluminium, copper and brass
 
@@ -81,6 +81,13 @@ Plates, sheets, pipes and round bars. Grades include ASTM A36, IS 2062 E250 and 
 - [Request a quote](https://rubinoxmetal.com/quotation.html)
 - [Contact](https://rubinoxmetal.com/contact.html)
 - [Knowledge hub](https://rubinoxmetal.com/blog.html)
+- [Pipe schedule chart, weight formulas and grade equivalents](https://rubinoxmetal.com/technical-resources.html)
+- [Industries we supply](https://rubinoxmetal.com/industries.html)
+- [SS 304 vs 316 vs 316L](https://rubinoxmetal.com/blog/stainless-steel-304-vs-316-vs-316l.html)
+- [Duplex 2205 vs Super Duplex 2507](https://rubinoxmetal.com/blog/duplex-2205-vs-super-duplex-2507.html)
+- [Inconel vs Monel vs Hastelloy](https://rubinoxmetal.com/blog/inconel-monel-hastelloy-selection-guide.html)
+
+The guides in the knowledge hub are written by [Tarun Jain](https://rubinoxmetal.com/knowledge-hub-author.html), partner at Rubinox Metal and Alloys, who has 15 years in the stainless steel trade.
 
 ## How to get a price
 
