@@ -1533,3 +1533,32 @@ html body.sitewideDesignV1 #main-content:not(.page)>.section + .wrap{margin-top:
 html body.sitewideDesignV1 #main-content:not(.page) .ctaBand{margin-top:20px!important;margin-bottom:20px!important}
 html body.sitewideDesignV1 #main-content:not(.page)>.section ~ .wrap{margin-top:10px!important}
 /* RUBINOX LAYOUT WIDTH AND GAP STANDARD V2 END */
+
+/* RUBINOX HUB PAGE COMPONENTS V1 START
+   Standard hero, card grid, link grid and FAQ grid for pages whose <main> has class "hubV2". */
+html body.sitewideDesignV1 main.hubV2 .premiumHero:not(.hasHeroVisual){display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;min-height:0!important;padding:34px!important}
+html body.sitewideDesignV1 main.hubV2 .premiumHero h1{margin:0 0 12px!important}
+html body.sitewideDesignV1 main.hubV2 .premiumHero p{max-width:84ch!important;margin:0!important;font-size:17px!important;line-height:1.65!important}
+html body.sitewideDesignV1 main.hubV2 .premiumHero .crumb{display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin:0 0 16px!important;font-size:13px!important;font-weight:700!important}
+html body.sitewideDesignV1 main.hubV2 .heroProof{display:flex!important;gap:10px!important;flex-wrap:wrap!important;margin-top:18px!important}
+html body.sitewideDesignV1 main.hubV2 .heroProof span{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:9px 12px!important;border-radius:6px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(226,160,47,.30)!important;color:#fff!important;font-size:13px!important;font-weight:800!important;line-height:1.2!important}
+html body.sitewideDesignV1 main.hubV2 .btnrow{display:flex!important;gap:10px!important;flex-wrap:wrap!important;margin-top:18px!important}
+html body.sitewideDesignV1 main.hubV2 .premiumHero .heroVisual img{display:block!important;width:100%!important;height:auto!important;border-radius:10px!important}
+html body.sitewideDesignV1 main.hubV2 .sectionIntro{max-width:82ch!important;margin:0 0 14px!important}
+html body.sitewideDesignV1 main.hubV2 .grid4,html body.sitewideDesignV1 main.hubV2 .grid3{display:grid!important;gap:14px!important;margin-top:14px!important}
+html body.sitewideDesignV1 main.hubV2 .grid4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body.sitewideDesignV1 main.hubV2 .grid3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body.sitewideDesignV1 main.hubV2 .supportCard,html body.sitewideDesignV1 main.hubV2 .grid3>.card{background:#fff!important;border:1px solid rgba(16,37,84,.12)!important;border-radius:8px!important;box-shadow:0 10px 24px rgba(15,30,60,.05)!important;padding:16px!important;margin:0!important;min-width:0!important}
+html body.sitewideDesignV1 main.hubV2 .supportCard::before,html body.sitewideDesignV1 main.hubV2 .supportCard::after{display:none!important}
+html body.sitewideDesignV1 main.hubV2 .supportCard h3{margin:0 0 8px!important;font-size:17px!important;line-height:1.3!important;color:#132a63!important}
+html body.sitewideDesignV1 main.hubV2 .supportCard h3 a{color:#132a63!important;text-decoration:underline!important;text-decoration-color:rgba(226,160,47,.72)!important;text-underline-offset:4px!important}
+html body.sitewideDesignV1 main.hubV2 .supportCard p{margin:0!important;line-height:1.6!important}
+html body.sitewideDesignV1 main.hubV2 .grid3>.card h2{font-size:18px!important;margin:0 0 8px!important}
+html body.sitewideDesignV1 main.hubV2 .linkGrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:10px!important;margin-top:14px!important}
+html body.sitewideDesignV1 main.hubV2 .linkGrid a{display:flex!important;align-items:center!important;justify-content:center!important;min-height:50px!important;padding:8px 12px!important;text-align:center!important;text-decoration:none!important;border-radius:8px!important;border:1px solid rgba(19,42,99,.14)!important;background:linear-gradient(145deg,#fff,#f8fafc)!important;color:#132a63!important;font-weight:800!important;font-size:14px!important;line-height:1.3!important}
+html body.sitewideDesignV1 main.hubV2 .linkGrid a:hover,html body.sitewideDesignV1 main.hubV2 .linkGrid a:focus-visible{border-color:rgba(226,160,47,.45)!important;background:#fff!important}
+html body.sitewideDesignV1 main.hubV2 .faqGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin-top:14px!important}
+html body.sitewideDesignV1 main.hubV2 .ctaBand{padding:24px!important}
+@media (max-width:980px){html body.sitewideDesignV1 main.hubV2 .grid4,html body.sitewideDesignV1 main.hubV2 .grid3{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:640px){html body.sitewideDesignV1 main.hubV2 .grid4,html body.sitewideDesignV1 main.hubV2 .grid3,html body.sitewideDesignV1 main.hubV2 .faqGrid{grid-template-columns:1fr!important}html body.sitewideDesignV1 main.hubV2 .premiumHero:not(.hasHeroVisual){padding:24px!important}html body.sitewideDesignV1 main.hubV2 .premiumHero p{font-size:16px!important}html body.sitewideDesignV1 main.hubV2 .linkGrid{grid-template-columns:1fr 1fr!important}html body.sitewideDesignV1 main.hubV2 .btnrow .btn,html body.sitewideDesignV1 main.hubV2 .heroProof span{flex:1 1 100%!important}}
+/* RUBINOX HUB PAGE COMPONENTS V1 END */
