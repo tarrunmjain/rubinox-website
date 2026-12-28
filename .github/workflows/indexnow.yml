@@ -1,0 +1,56 @@
+name: Tell search engines about changed pages (IndexNow)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HOST: rubinoxmetal.com
+      KEY: 799cbaabc43afd1c5ac4382997278c2a
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Submit pages
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, sys, time, urllib.request
+          host, key = os.environ["HOST"], os.environ["KEY"]
+          base = f"https://{host}/"
+          locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", open("sitemap.xml", encoding="utf-8").read())
+          manual = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
+          diff = [] if manual else subprocess.check_output(
+              ["git", "diff", "--name-only", "HEAD^", "HEAD"], text=True).split("\n")
+          # Manual run, or the run that first adds the key: send every page.
+          if manual or f"{key}.txt" in diff:
+              urls = locs
+          else:
+              changed = {re.sub(r"(^|/)index\.html$", r"\1", f) for f in diff if f.endswith(".html")}
+              urls = [u for u in locs if u.replace(base, "", 1) in changed]
+          if not urls:
+              print("No listed pages changed."); sys.exit(0)
+          # Wait until the site has published and the key file is reachable.
+          time.sleep(0 if manual else 150)
+          for _ in range(20):
+              try:
+                  if urllib.request.urlopen(f"{base}{key}.txt", timeout=20).read().decode().strip() == key:
+                      break
+              except Exception as e:
+                  print("waiting:", e)
+              time.sleep(20)
+          else:
+              sys.exit("Key file is not reachable.")
+          body = json.dumps({"host": host, "key": key, "keyLocation": f"{base}{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              print(f"Sent {len(urls)} pages, answer {r.status}")
+          PY
