@@ -22,7 +22,7 @@ jobs:
       - name: Submit pages
         run: |
           python3 - <<'PY'
-          import json, os, re, subprocess, sys, time, urllib.request
+          import json, os, re, subprocess, sys, time, urllib.error, urllib.request
           host, key = os.environ["HOST"], os.environ["KEY"]
           base = f"https://{host}/"
           locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", open("sitemap.xml", encoding="utf-8").read())
@@ -30,8 +30,12 @@ jobs:
           diff = [] if manual else subprocess.check_output(
               ["git", "diff", "--name-only", "HEAD^", "HEAD"], text=True).split("\n")
           # Manual run, or the run that first adds the key: send every page.
+          # Pages marked noindex go too, so old copies are dropped sooner.
           if manual or f"{key}.txt" in diff:
-              urls = locs
+              files = subprocess.check_output(["git", "ls-files", "*.html"], text=True).split("\n")
+              hidden = [f for f in files if f and f != "404.html" and "noindex" in open(f, encoding="utf-8").read(6000)]
+              urls = locs + [base + re.sub(r"(^|/)index\.html$", r"\1", f) for f in hidden]
+              urls = list(dict.fromkeys(urls))
           else:
               changed = {re.sub(r"(^|/)index\.html$", r"\1", f) for f in diff if f.endswith(".html")}
               urls = [u for u in locs if u.replace(base, "", 1) in changed]
@@ -51,6 +55,15 @@ jobs:
           body = json.dumps({"host": host, "key": key, "keyLocation": f"{base}{key}.txt", "urlList": urls}).encode()
           req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
                                        headers={"Content-Type": "application/json; charset=utf-8"})
-          with urllib.request.urlopen(req, timeout=60) as r:
-              print(f"Sent {len(urls)} pages, answer {r.status}")
+          # A new key can be refused (403) until it has been checked, so try again.
+          for attempt in range(6):
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      print(f"Sent {len(urls)} pages, answer {r.status}")
+                  break
+              except urllib.error.HTTPError as e:
+                  print(f"Try {attempt + 1}: {e.code} {e.read().decode(errors='replace')[:300]}", flush=True)
+                  if e.code not in (403, 429, 500, 502, 503) or attempt == 5:
+                      sys.exit("Not accepted.")
+                  time.sleep(60)
           PY
