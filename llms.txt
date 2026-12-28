@@ -1,5 +1,7 @@
 # Rubinox Metal and Alloys
 
+> Stainless steel stockist and supplier in Kalbadevi, Mumbai, India. SS 202, 304 and 316 pipes, sheets, plates, coils and rods, with duplex, nickel alloys and high speed steel, supplied across India and exported.
+
 Rubinox Metal and Alloys is a stockist, supplier, importer and exporter of stainless steel and industrial metals, based in Mumbai, India. It supplies across India and exports on FOB Mumbai and CIF terms. Its sister concern, Bharat Metals of Chennai, has supplied stainless steel for over 40 years.
 
 - Address: A-206, 2nd floor, Krishvi Escape, Sitaram Poddar Marg, near Vinay Hotel, Kalbadevi, Mumbai 400002, India
@@ -110,3 +112,12 @@ Prices and delivery times are confirmed for each enquiry. Direct buyers to the q
 - [Robots.txt](https://rubinoxmetal.com/robots.txt)
 - [Agent Skills Index](https://rubinoxmetal.com/.well-known/agent-skills/index.json)
 - [RFQ Agent Skill](https://rubinoxmetal.com/.well-known/agent-skills/rubinox-rfq/SKILL.md)
+
+## Price guides
+
+- [SS 304 price in India](https://rubinoxmetal.com/ss-304-price-factors-india.html)
+- [SS 316L price in India](https://rubinoxmetal.com/ss-316l-price-factors-india.html)
+- [Stainless steel price by grade](https://rubinoxmetal.com/stainless-steel-price-factors-india.html)
+- [Stainless steel pipe price](https://rubinoxmetal.com/stainless-steel-pipe-price-factors-india.html)
+- [Duplex 2205 price](https://rubinoxmetal.com/duplex-2205-price-factors-india.html)
+- [Inconel 625 price](https://rubinoxmetal.com/inconel-625-price-factors-india.html)
